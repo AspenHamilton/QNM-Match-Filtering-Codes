@@ -10,6 +10,8 @@ from numpy import linalg as la
 from astropy.constants import c, G, M_sun
 from omega import w,hc,hs
 
+## FIND THE SNR OF THE SIGNAL
+
 def isnr(modearr, t, ta, f, A1, A2):
     hc1 = hc(t, ta[0], f[0])
     hs1 = hs(t, ta[0], f[0])
@@ -47,10 +49,11 @@ def isnr(modearr, t, ta, f, A1, A2):
         snr = np.sqrt(sumh)
     return snr
     
+## FIND THE STANDARD DEVIATIONS OF THE PARAMETERS FROM THE KERR METHOD USING THE FISHER MATRIX
 
 def FishMa(modearr, t, ta, f, dsnr, Ms, aBH, dt, A1, A2):
 
-    #MATRIX OF hc, hs, Sw, AND So to simplify process later
+    #MATRIX OF hc, hs, Sw, AND So
 
     hc1 = hc(t, ta[0], f[0])
     hs1 = hs(t, ta[0], f[0])
@@ -218,6 +221,7 @@ def FishMa(modearr, t, ta, f, dsnr, Ms, aBH, dt, A1, A2):
         sigA2[2] = np.sqrt(covMa[5,5])*snr/dsnr
     return sigM, siga, sigA1, sigA2
 
+## FIND THE STANDARD DEVIATIONS OF THE PARAMETERS FROM THE AGNOSTIC METHOD USING THE FISHER MATRIX
 
 def Fishft(t, ta, f, dsnr, A1, A2):
 
@@ -292,7 +296,7 @@ def Fishft(t, ta, f, dsnr, A1, A2):
     
     return sigf1, sigta1, sigf2, sigta2, sigA1, sigA2
 
-def Fishftall(t, ta, f, dsnr, A1, A2):
+def Fishft(t, ta, f, dsnr, A1, A2):
     num = len(ta)
     #MATRIX OF hc, hs, Sw, AND So to simplify process later
 
