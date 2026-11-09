@@ -8,6 +8,8 @@ Created on Wed Jul  1 14:24:20 2026
 import numpy as np
 import scipy
 
+## FINDING THE AMPLITUDE SPECTRUM OF DATA AND ITS PEAKS
+
 def AmpSpec(data,dt):
     #DEFINING FUNCTIONS
 
