@@ -8,18 +8,26 @@ Created on Mon Jun 29 16:08:33 2026
 import qnm
 import numpy as np
 
+## FIND THE COMPLEX OMEGA FOR THE REMNANT BLACK HOLE
+
 def w(modearr,sp):
     grav = qnm.modes_cache(s=-2, l=modearr[0], m=modearr[1], n=modearr[2])
     om, A, C = grav(a=sp)
     return om
 
+## FIND THE COSINE COMPONENT OF THE RINGDOWN SIGNAL
+
 def hc(t,ta,f):
     cos = np.exp(-t/ta)*np.cos(2*np.pi*t*f)
     return cos
 
+## FIND THE SINE COMPONENT OF THE RINGDOWN SIGNAL
+
 def hs (t,ta,f):
     sin = np.exp(-t/ta)*np.sin(2*np.pi*t*f)
     return sin
+
+## FIND THE FREQUENCIES AND DAMPING TIMES ASSOCIATED WITH A RANGE OF MASSES AND SPINS
 
 def ftran(modearr,ma,sp):
     fran = np.zeros((len(modearr),len(sp),len(ma)))
