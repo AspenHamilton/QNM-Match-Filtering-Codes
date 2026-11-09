@@ -9,6 +9,8 @@ import numpy as np
 from numpy import linalg as la
 from omega import w,hc,hs
 
+## MATRIX M FOR CALCULATING Q - KERR METHOD
+
 def Mmat(modearr, Ms, aBH, f, ta, t):
     #DEFINING MATRIX M
     M = np.zeros((2*len(modearr), 2*len(modearr)))
@@ -32,6 +34,8 @@ def Mmat(modearr, Ms, aBH, f, ta, t):
             y=0
     return M
 
+## MATRIX N FOR CALCULATING Q - KERR METHOD
+
 def Nmat(modearr, Ms, aBH, data, f, ta, t):    
     #DEFINING MATRIX N
     N = np.zeros((2*len(modearr),1))
@@ -45,6 +49,8 @@ def Nmat(modearr, Ms, aBH, data, f, ta, t):
             N[z,0] = np.dot(data, hs(t, ta[int((z-1)/2)], f[int((z-1)/2)]))
         z=z+1
     return N
+
+## CALCULATING Q OVER A RANGE OF MASSES AND SPINS - KERR METHOD
 
 def Qstat(modearr, Ms, aBH, data, f, ta, t):
     Q = np.zeros((len(aBH),len(Ms))) #Creating matrix for Q values to sit in
@@ -66,6 +72,8 @@ def Qstat(modearr, Ms, aBH, data, f, ta, t):
             j=j+1
         k=k+1
     return Q
+
+## CALCULATING Q FOR THE FUNDAMENTAL MODE AT A GIVEN MASS AND SPIN
 
 def Qstat1(Ms, aBH, data, t): 
     omega = w(np.array([2,2,0]),aBH)
