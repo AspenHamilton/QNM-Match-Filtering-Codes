@@ -9,6 +9,8 @@ import numpy as np
 from numpy import linalg as la
 from omega import hc,hs
 
+## CALCULATES Q OVER A RANGE OF FREQUENCIES AND DAMPING TIMES ASSUMING 1 MODE - AGNOSTIC METHOD
+
 def Qft1(fran, taran, data, time):
     #SETTING UP INDEX SYSTEM
     ixsize = len(fran)*len(taran)
@@ -45,6 +47,8 @@ def Qft1(fran, taran, data, time):
                 
         i = i+1
     return Q
+
+## CALCULATES Q OVER A RANGE OF FREQUENCIES AND DAMPING TIMES ASSUMING 2 MODES - AGNOSTIC METHOD
 
 def Qft2(fran, taran, data, time):
     #SETTING UP INDEX SYSTEM
@@ -90,6 +94,8 @@ def Qft2(fran, taran, data, time):
             j = j+1
         i = i+1
     return Q
+
+## CALCULATES Q OVER A RANGE OF FREQUENCIES AND DAMPING TIMES ASSUMING 3 MODES - AGNOSTIC METHOD
 
 def Qft3(fran, taran, data, time):
     #SETTING UP INDEX SYSTEM
@@ -145,6 +151,8 @@ def Qft3(fran, taran, data, time):
         i = i+1
     return Q
 
+## CALCULATING THE MATRICIES M AND N FOR A GIVEN FREQUENCY AND DAMPING TIME ASSUMING 1 MODE - AGNOSTIC METHOD
+
 def MN1(fest1, taest1, data, time):
     hc1 = hc(time, taest1, fest1)
     hs1 = hs(time, taest1, fest1)
@@ -161,6 +169,8 @@ def MN1(fest1, taest1, data, time):
     N[0,1] = np.sum(data*hs1)
     
     return M, N
+
+## CALCULATING THE MATRICIES M AND N FOR GIVEN FREQUENCIES AND DAMPING TIMES ASSUMING 2 MODES - AGNOSTIC METHOD
 
 def MN2(fest1, taest1, fest2, taest2, data, time):
     hc1 = hc(time, taest1, fest1)
@@ -184,6 +194,8 @@ def MN2(fest1, taest1, fest2, taest2, data, time):
     N[0,3] = np.sum(data*hs2)
     
     return M, N
+
+## CALCULATING THE MATRICIES M AND N FOR GIVEN FREQUENCIES AND DAMPING TIMES ASSUMING 3 MODES - AGNOSTIC METHOD
 
 def MN3(fest1, taest1, fest2, taest2, fest3, taest3, data, time):
     hc1 = hc(time, taest1, fest1)
@@ -213,25 +225,3 @@ def MN3(fest1, taest1, fest2, taest2, fest3, taest3, data, time):
     N[0,5] = np.sum(data*hs3)
     
     return M, N
-
-
-
-def Qftstat1(f,ta,data,time):
-    #CALCULATING Q
-    h = np.zeros((2,len(time)))
-    N = np.zeros((1,2))
-    
-    hc1 = hc(time, ta, f)
-    hs1 = hs(time, ta, f)
-    
-    h[0,:] = hc1
-    h[1,:] = hs1
-    
-    M = h@np.transpose(h)
-
-    N[0,0] = np.sum(data*hc1)
-    N[0,1] = np.sum(data*hs1)
-    
-    Q = 0.5*(N@la.inv(M)@np.transpose(N))
-    
-    return Q
