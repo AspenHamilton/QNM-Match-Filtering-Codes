@@ -4,12 +4,12 @@ Created on Fri Aug 21 15:16:50 2026
 
 @author: Aspen
 """
-
+# A CODE TO SIMULATE NOISE THEN ANALYSE IT WITH THE Q-STATISTIC
 import numpy as np
 from numpy import linalg as la
 from astropy.constants import c, G, M_sun
 from omega import w
-from Qft import Qft, MN
+from QftNewTest import Qft2, MN2
 
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
 
@@ -53,7 +53,7 @@ while i<loop:
     #MAKING NOISY DATA
     noise = np.random.normal(0,1,len(t))
     #CALCULATE Q
-    Q = Qft(fran, taran, noise, t)
+    Q = Qft2(fran, taran, noise, t)
     Qmax = np.max(Q)
     
     #ESTIMATING f AND tau
@@ -76,7 +76,7 @@ while i<loop:
     opout[row,4] = f2
     opout[row,5] = ta2
     
-    M, N = MN(f1, ta1*10**(-3), f2, ta2*10**(-3), noise, t)
+    M, N = MN2(f1, ta1*10**(-3), f2, ta2*10**(-3), noise, t)
     ampest = (la.inv(M)@np.transpose(N))[:,0]
     
     opout[row,6] = ampest[0]
