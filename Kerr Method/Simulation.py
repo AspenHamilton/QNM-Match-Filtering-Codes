@@ -14,6 +14,7 @@ from omega import w,hc,hs,ftran
 from MN import Mmat, Nmat, Qstat, Qstat1
 from Fisher import FishMa, isnr
 from Amp_Spec import AmpSpec
+import sys
 
 # Choosing black hole parameters - EDIT AS NEEDED
 Mo = 68.343
@@ -21,12 +22,26 @@ aBH = 0.68
 Ms = (Mo*M_sun.value*G.value)/(c.value**3) #mass of the BH in seconds
 
 # Choosing modes - EDIT AS NEEDED
+modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
 #Filter Modes
-mode = np.array([ [2,2,0], [4,4,0] ]) #input up to 3 modes
-num = np.size(mode, axis=0)
+num = int(sys.argv[1])  #NUMBER OF MODES IN FILTER
+modecase = int(sys.argv[2])  #CHOOSE SECOND MODE OF FILTER
+if num==1:
+    mode = np.array([ [2,2,0] ])
+if num==2:
+    mode = np.array([ [2,2,0], modes[modecase] ])
+if num==3:
+    mode = np.array([ [2,2,0], modes[4], modes[6] ])
 #Signal Modes
-sigmode = mode #np.array([[2,2,0]])
-numsig = np.size(sigmode, axis=0)
+numsig = int(sys.argv[3])  #NUMBER OF MODES IN SIGNAL
+modecasesig = int(sys.argv[4])  #CHOOSE SECOND MODE OF SIGNAL
+if numsig==1:
+    sigmode = np.array([ [2,2,0] ])
+if numsig==2:
+    sigmode = np.array([ [2,2,0], modes[modecasesig] ])
+if numsig==3:
+    sigmode = np.array([ [2,2,0], modes[4], modes[6] ])
+mult = sys.argv[5]  #AMPLITUDE CASE FOR 2 MODE SIGNAL
 
 dsnrran = np.arange(5,55,5) #range of SNRs to trial
 noi = 1 #0=clean, 1=noisy
@@ -50,8 +65,8 @@ if numsig==1:
     A1 = np.array([np.cos(ph1)]) #amplitude, A+
     A2 = np.array([np.sin(ph1)]) #amplitude, A-
 if numsig==2:
-    A1 = np.array([np.cos(ph1), np.cos(ph2)]) #amplitude, A+
-    A2 = np.array([np.sin(ph1), np.sin(ph2)]) #amplitude, A- 
+    A1 = np.array([np.cos(ph1), mult*np.cos(ph2)]) #amplitude, A+
+    A2 = np.array([np.sin(ph1), mult*np.sin(ph2)]) #amplitude, A- 
 if numsig==3:
     A1 = np.array([np.cos(ph1), np.cos(ph2), np.cos(ph3)]) #amplitude, A+
     A2 = np.array([np.sin(ph1), np.sin(ph2), np.sin(ph3)]) #amplitude, A-
@@ -113,7 +128,7 @@ if num==3:
     opout = np.zeros((loop*len(dsnrran),12))
     #Amp Columns are: A1est1, A1est2, A1est3, A2est1, A2est2, A2est3
 
-#%% LOOP
+# LOOP
 j=0
 while j<len(dsnrran):
     dsnr = int(dsnrran[j])
@@ -258,7 +273,7 @@ while j<len(dsnrran):
         i=i+1
     j=j+1
 
-#%% PUT IN CSV FILE
+# PUT IN CSV FILE
 
 if num==1:
     header = 'Calc_SNR, EstMass, EstSpin, Qmax, Q1max, DQmax, A1est, A2est'
@@ -294,7 +309,7 @@ if num==3:
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, SigA11, SigA12'
         np.savetxt(f'Input_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
 
-#%% PLOTTING FOR SINGLE OUTCOME
+# PLOTTING FOR SINGLE OUTCOME
 
 if len(dsnrran)==1 and loop==1:
     #PLOT Q
