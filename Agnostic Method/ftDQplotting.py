@@ -4,12 +4,13 @@ Created on Wed Oct  7 11:21:21 2026
 
 @author: Aspen
 """
-
+## PLOT FAP AND ROC AND DISTRIBUTION FOR DQ FOR EACH MODE CASE SEPARATELY
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scipy.stats as stat
 
+## EDIT FOR DESIRED FILES
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
 Mo = 68.343
 aBH = 0.68
@@ -25,7 +26,7 @@ DQ1 = pd.read_csv(f'AranftDQTest1_{mode[0]}_{snrmin}-{snrmax}_{loop}_68.343_0.68
 
 dsnrran = np.arange(snrmin, snrmax+snrdif, snrdif)
 colours = np.array(['tab:orange','tab:blue','tab:green','tab:pink','tab:red','tab:purple','tab:brown','tab:olive','tab:cyan','tab:gray'])
-"""
+
 #Distribution
 fig = plt.figure(figsize=(15,10))
 ax = fig.add_subplot(1,1,1)
@@ -51,9 +52,9 @@ plt.rcParams.update({"font.size":20})
 fig.subplots_adjust(top=0.94)
 fig.suptitle(f'{mode[0]} and {mode[1]}', fontsize=25)
 plt.legend()
-#plt.savefig(f'ftDQdistAran_{mode[0]}{mode[1]}_SNR20_{loop}_{Mo}_{aBH}.png', bbox_inches='tight')
+plt.savefig(f'ftDQdistAran_{mode[0]}{mode[1]}_SNR20_{loop}_{Mo}_{aBH}.png', bbox_inches='tight')
 plt.show()
-"""
+
 #FAP
 fig = plt.figure(figsize=(15,11))
 ax = fig.add_subplot(1,1,1)
@@ -80,9 +81,9 @@ plt.rcParams.update({"font.size":35})
 #fig.subplots_adjust(top=0.92)
 #fig.suptitle(f'{mode[0]} and {mode[1]}', fontsize=40)
 plt.legend(loc=3)
-#plt.savefig(f'ftDQFAPAran_{mode[0]}{mode[1]}_{snrmin}-{snrmax}_{loop}_{Mo}_{aBH}.png', bbox_inches='tight')
+plt.savefig(f'ftDQFAPAran_{mode[0]}{mode[1]}_{snrmin}-{snrmax}_{loop}_{Mo}_{aBH}.png', bbox_inches='tight')
 plt.show 
-"""
+
 #ROC
 fig = plt.figure(figsize=(15,10))
 ax = fig.add_subplot(1,1,1)
@@ -111,11 +112,9 @@ while k<len(dsnrran):
             color = colours[k],
             label = f'SNR={snr}')
     k=k+1
-#plt.hlines(0.7, 0, 0.01, color="black")
 ax.set_xlabel("False Alarm Probability") 
 ax.set_ylabel("Detection Probability")
 ax.set_ylim(0,1.05)
-#ax.set_xlim(0,0.01)
 ax.tick_params(direction = "in", length = 7)
 plt.rcParams.update({"font.size":35})
 fig.subplots_adjust(top=0.92)
@@ -123,4 +122,4 @@ fig.suptitle(f'{mode[0]} and {mode[1]}', fontsize=40)
 plt.legend()
 plt.savefig(f'ftDQROCAran_{mode[0]}{mode[1]}_{snrmin}-{snrmax}_{loop}_{Mo}_{aBH}.png', bbox_inches='tight')
 plt.show
-"""
+
