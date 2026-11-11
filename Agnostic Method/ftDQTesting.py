@@ -4,13 +4,13 @@ Created on Fri Oct  2 10:54:09 2026
 
 @author: Aspen
 """
-
+## A CODE TO SIMULATE A SIGNAL THEN ANALYSE IT WITH THE D-STATISTIC
 import numpy as np
 from astropy.constants import c, G, M_sun
 from omega import w,hc,hs
 from QftNewTest import Qft1, Qft2
 from Fisher import isnr
-
+import sys
 
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
 
@@ -21,9 +21,9 @@ Ms = (Mo*M_sun.value*G.value)/(c.value**3) #mass of the BH in seconds
 
 # Choosing modes - EDIT AS NEEDED
 #Signal Modes
-numsig = 1 #number if modes
-x = 6 #which second mode
-multi = 2 #which amplitude case 1=1, 2=0.5
+numsig = int(sys.argv[1]) #number if modes
+x = int(sys.argv[2]) #which second mode
+multi = int(sys.argv[3]) #which amplitude case 1=1, 2=0.5
 if numsig==1:
     sigmode = np.array([ modes[0] ])
 if numsig==2:
