@@ -14,6 +14,7 @@ from omega import w,hc,hs,ftran
 from MN import Mmat,Nmat, Qstat, Qstat1
 from Fisher import isnr
 from Amp_Spec import AmpSpec
+import sys
 
 # Choosing black hole parameters - EDIT AS NEEDED
 Mo = 68.343
@@ -21,8 +22,16 @@ aBH = 0.68
 Ms = (Mo*M_sun.value*G.value)/(c.value**3) #mass of the BH in seconds
 
 # Choosing modes - EDIT AS NEEDED
-mode = np.array([ [2,2,0], [4,4,0] ]) #input up to 3 modes
-num = np.size(mode, axis=0)
+modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
+#Filter Modes
+num = int(sys.argv[1])  #NUMBER OF MODES IN FILTER
+modecase = int(sys.argv[2])  #CHOOSE SECOND MODE OF FILTER
+if num==1:
+    mode = np.array([ [2,2,0] ])
+if num==2:
+    mode = np.array([ [2,2,0], modes[modecase] ])
+if num==3:
+    mode = np.array([ [2,2,0], modes[4], modes[6] ])
 
 dsnrran = np.arange(0,5,5) #range of SNRs to trial
 noi = 1 #0=clean, 1=noisy
@@ -32,8 +41,6 @@ MsoMin = 40 #MINIMUM MASS TO TEST
 MsoMax = 100 #MAXIMUM MASS TO TEST
 aBHmin = 0 #MINIMUM SPIN TO TEST
 aBHmax = 1 #MAXIMUM SPIN TO TEST
-
-
 
 Mstep = (MsoMax-MsoMin)/10
 astep = (aBHmax-aBHmin)/10
@@ -114,7 +121,7 @@ if num==3:
     opout = np.zeros((loop*len(dsnrran),12))
     #Amp Columns are: A1est1, A1est2, A1est3, A2est1, A2est2, A2est3
 
-#%% LOOP
+# LOOP
 j=0
 while j<len(dsnrran):
     dsnr = int(dsnrran[j])
@@ -222,7 +229,7 @@ while j<len(dsnrran):
         
         i=i+1
     j=j+1
-#%% PUT IN CSV FILE
+# PUT IN CSV FILE
 
 if num==1:
     header = 'Calc_SNR, EstMass, EstSpin, Qmax, Q1max, DQmax, A1est, A2est'
@@ -240,7 +247,7 @@ if num==3:
     headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, A1new3, A2new1, A2new2, A2new3, SigA11, SigA12, SigA13, SigA21, SigA22, SigA23'
     np.savetxt(f'NoiseInput_{mode[0]}_{mode[1]}_{mode[2]}_{MsoMin}-{MsoMax}_{aBHmin}-{aBHmax}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
 
-#%% PLOTTING FOR SINGLE OUTCOME
+# PLOTTING FOR SINGLE OUTCOME
 
 if len(dsnrran)==1 and loop==1:
     #PLOT Q
