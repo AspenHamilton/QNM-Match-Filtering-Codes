@@ -7,7 +7,7 @@ python3 Simulation.py  num modecase  numsig modecase  mult
 
 num = NUMBER OF MODES IN FILTER
 modecase = CHOOSE SECOND MODE OF FILTER
-numsig = UMBER OF MODES IN SIGNAL
+numsig = NUMBER OF MODES IN SIGNAL
 modecasesig = CHOOSE SECOND MODE OF SIGNAL
 mult = AMPLITUDE CASE FOR 2 MODE SIGNAL
 
