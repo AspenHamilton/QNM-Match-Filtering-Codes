@@ -10,7 +10,7 @@ import numpy as np
 from numpy import linalg as la
 from astropy.constants import c, G, M_sun
 from omega import w,hc,hs
-from Qft import Qft, MN
+from QftNewTest import Qft2, MN2
 from Fisher import Fishft, isnr
 import sys
 
@@ -150,7 +150,7 @@ while j<len(dsnrran):
         scdata = np.array([sigscale, noisy, t])
         
         #CALCULATE Q
-        Q = Qft(fran, taran, scdata[noi], scdata[2])
+        Q = Qft2(fran, taran, scdata[noi], scdata[2])
         
         #ESTIMATING f AND tau
         Qmax = np.max(Q)
@@ -172,7 +172,7 @@ while j<len(dsnrran):
         opout[row,4] = f2
         opout[row,5] = ta2
         
-        M, N = MN(f1, ta1*10**(-3), f2, ta2*10**(-3), scdata[noi], scdata[2])
+        M, N = MN2(f1, ta1*10**(-3), f2, ta2*10**(-3), scdata[noi], scdata[2])
         ampest = (la.inv(M)@np.transpose(N))[:,0]
         
         opout[row,6] = ampest[0]
