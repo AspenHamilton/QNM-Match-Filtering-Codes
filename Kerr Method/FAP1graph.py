@@ -4,12 +4,12 @@ Created on Wed Jul 22 10:30:05 2026
 
 @author: Aspen
 """
-
+## PLOTTING FAP FOR Q FOR ALL MODES ON ONE PLOT
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scipy.stats as stat
-"""
+""" ## SEARCH RANGE 40-100M AND 0-1a
 op0 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0].csv')
 op1 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0]_[2 2 1].csv')
 op2 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0]_[2 1 0].csv')
@@ -18,7 +18,7 @@ op4 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0]_[3 3 0].csv')
 op5 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0]_[3 2 0].csv')
 op6 = pd.read_csv('NoiseOutput_68.343_0.68_[2 2 0]_[4 4 0].csv')
 op7 = pd.read_csv('NoiseOutput_40-100_0-1_[2 2 0]_[3 3 0]_[4 4 0].csv')
-"""
+""" ## SEARCH RANGE 60-80M AND 0.5-0.8a
 op0 = pd.read_csv('NoiseOutput_60-80_0.5-0.8_[2 2 0].csv')
 op1 = pd.read_csv('NoiseOutput_60-80_0.5-0.8_[2 2 0]_[2 2 1].csv')
 op2 = pd.read_csv('NoiseOutput_60-80_0.5-0.8_[2 2 0]_[2 1 0].csv')
