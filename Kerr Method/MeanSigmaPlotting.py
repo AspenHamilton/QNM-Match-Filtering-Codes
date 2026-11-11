@@ -481,7 +481,7 @@ if num==3:
 plt.show()
 
 if num==1:
-    fig = plt.figure(figsize=(20,10)) #Amplitude Sigma
+    fig = plt.figure(figsize=(20,10)) #Amplitude Standard Deviation
 if num==2:
     fig = plt.figure(figsize=(20,18))
 if num==3:
