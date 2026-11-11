@@ -5,6 +5,9 @@ Created on Thu Jul 16 15:26:16 2026
 @author: Aspen
 """
 #A CODE TO SIMULATE NOISE THEN ANALYSE IT WITH THE Q-STATISTIC
+## INPUTS
+# 1) number of modes in the filter (1-3)
+# 2) the second mode of the filter when 2 modes in the fiter (1-6)
 
 import numpy as np
 from numpy import linalg as la
