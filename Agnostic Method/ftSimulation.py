@@ -5,6 +5,9 @@ Created on Wed Jul  1 16:39:52 2026
 @author: Aspen
 """
 #A CODE TO SIMULATE A SIGNAL THEN ANALYSE IT WITH THE Q-STATISTIC
+##INPUTS
+# 1) the second mode of the filter when 2 modes in the fiter (1-6)
+# 2) amplitude case for when 2 modes in the signal (decimal to multiply second mode amplitude)
 
 import numpy as np
 from numpy import linalg as la
@@ -30,7 +33,7 @@ numsig = np.size(sigmode, axis=0)
 dsnrran = np.arange(5,55,5) #range of SNRs to trial
 noi = 1 #0=clean, 1=noisy
 loop = 1000 #number of repeats per SNR
-mult = int(sys.argv[2]) # CHOOSE THE AMPLITUDE CASE
+mult = sys.argv[2] # CHOOSE THE AMPLITUDE CASE
 
 i=0
 om = np.array([])
