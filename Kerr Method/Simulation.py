@@ -5,6 +5,12 @@ Created on Wed Jul  1 16:39:52 2026
 @author: Aspen
 """
 #A CODE TO SIMULATE A SIGNAL THEN ANALYSE IT WITH THE Q-STATISTIC
+##INPUTS
+# 1) number of modes in the filter (1-3)
+# 2) the second mode of the filter when 2 modes in the fiter (1-6)
+# 3) number of modes in the signal (1-3)
+# 4) the second mode of the signal when 2 modes in the signal (1-6)
+# 5) amplitude case for when 2 modes in the signal (decimal to multiply second mode amplitude)
 
 import numpy as np
 from numpy import linalg as la
