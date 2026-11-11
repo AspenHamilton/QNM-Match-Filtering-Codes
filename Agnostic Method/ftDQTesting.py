@@ -5,6 +5,11 @@ Created on Fri Oct  2 10:54:09 2026
 @author: Aspen
 """
 ## A CODE TO SIMULATE A SIGNAL THEN ANALYSE IT WITH THE D-STATISTIC
+##INPUTS
+# 1) number of modes in the signal (1-2)
+# 2) the second mode of the signal when 2 modes in the signal (1-6)
+# 3) amplitude case for when 2 modes in the signal (1=1multiple, 2=0.5multiple)
+
 import numpy as np
 from astropy.constants import c, G, M_sun
 from omega import w,hc,hs
