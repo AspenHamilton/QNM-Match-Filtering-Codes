@@ -4,21 +4,21 @@ Created on Wed Jul 22 11:57:16 2026
 
 @author: Aspen
 """
-
+## PLOT ROC FOR EACH CASE AT TWO NOISE SEARCH RANGES
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import scipy.stats as stat
 
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
-modecase = 1
+modecase = 1   # CHOOSE WHICH SECOND MODE
 mode = np.array([ modes[0], modes[modecase] ]) #of the filter
 
 opout1 = pd.read_csv(f'NoiseOutput_68.343_0.68_{mode[0]}_{mode[1]}.csv')
 opout2 = pd.read_csv(f'NoiseOutput_60-80_0.5-0.8_{mode[0]}_{mode[1]}.csv')
 
 num = 2
-
+## CALCULATING FAP
 res1 = stat.cumfreq(2*opout1.iloc[:,3], numbins=100) #CUMULATIVE HISTOGRAM DATA
 Q1 = res1.lowerlimit + np.linspace(0, res1.binsize*res1.cumcount.size,res1.cumcount.size + 1) #QVALUES
 res2 = stat.cumfreq(2*opout2.iloc[:,3], numbins=100) #CUMULATIVE HISTOGRAM DATA
@@ -26,7 +26,7 @@ Q2 = res2.lowerlimit + np.linspace(0, res2.binsize*res2.cumcount.size,res2.cumco
 
 FAP1 = 1-(res1.cumcount/len(opout1.iloc[:,3]))
 FAP2 = 1-(res2.cumcount/len(opout2.iloc[:,3]))
-
+## CALCULATING DETECTION PROBABILITY
 DP12 = np.array([])
 DP13 = np.array([])
 DP14 = np.array([])
@@ -68,7 +68,7 @@ while i>0:
     i=i-1
 
 colours = np.array(['tab:orange','tab:blue','tab:green','tab:pink','tab:red','tab:purple','tab:brown','tab:olive','tab:gray','tab:cyan'])
-
+## PLOTTING ROC
 fig = plt.figure(figsize=(15,10))
 ax = fig.add_subplot(1,1,1)
 """
@@ -149,9 +149,9 @@ if num==3:
     #plt.savefig(f'ROC_{mode[0]}_{mode[1]}_{mode[2]}.png', bbox_inches='tight')
 plt.show()
 
-#%%
+#%%  PLOTTING ROC FOR DIFFERENT AMPLITUDE CASES
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
-modecase = 1
+modecase = 1  # CHOOSE WHICH SECOND MODE
 mode = np.array([ modes[0], modes[modecase] ]) #of the filter
 
 opoutN = pd.read_csv(f'NoiseOutput_68.343_0.68_{mode[0]}_{mode[1]}.csv')
