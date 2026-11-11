@@ -12,6 +12,7 @@ from astropy.constants import c, G, M_sun
 from omega import w,hc,hs
 from Qft import Qft, MN
 from Fisher import Fishft, isnr
+import sys
 
 modes = np.array([ [2,2,0], [2,2,1], [2,1,0], [2,0,0], [3,3,0], [3,2,0], [4,4,0] ])
 
@@ -22,13 +23,14 @@ Ms = (Mo*M_sun.value*G.value)/(c.value**3) #mass of the BH in seconds
 
 # Choosing modes - EDIT AS NEEDED
 #Signal Modes
-sigmode = np.array([ modes[0], modes[5] ]) #must be 2 modes
+modecase = int(sys.argv[1]) # CHOOSE THE SECOND MODE
+sigmode = np.array([ modes[0], modes[modecase] ]) #must be 2 modes
 numsig = np.size(sigmode, axis=0)
 
 dsnrran = np.arange(5,55,5) #range of SNRs to trial
 noi = 1 #0=clean, 1=noisy
-loop = 1 #number of repeats per SNR
-mult = 1
+loop = 1000 #number of repeats per SNR
+mult = int(sys.argv[2]) # CHOOSE THE AMPLITUDE CASE
 
 i=0
 om = np.array([])
@@ -39,17 +41,6 @@ while i<len(modes):
 f = om.real/(2*np.pi*Ms) #frequency
 ta = -Ms/(om.imag) #damping time
 
-fmax = np.max(f)+50
-fmin = np.min(f)-50
-tamax = np.max(ta)*10**(3)+2
-tamin = np.min(ta)*10**(3)-1
-fstep = (fmax-fmin)/40
-tastep = (tamax-tamin)/20
-
-fran = np.arange(fmin, fmax+fstep, fstep)
-taran = np.arange(tamin, tamax+tastep, tastep)*10**(-3)
-
-#%%
 # GENERATE THE SIGNAL
 i=0
 omega = np.array([])
@@ -59,6 +50,16 @@ while i<numsig:
 
 fsig = omega.real/(2*np.pi*Ms) #frequency
 tasig = -Ms/(omega.imag) #damping time
+
+fmax = np.max(fsig)+50
+fmin = np.min(fsig)-50
+tamax = np.max(tasig)*10**(3)+2
+tamin = np.min(tasig)*10**(3)-1
+fstep = (fmax-fmin)/40
+tastep = (tamax-tamin)/20
+
+fran = np.arange(fmin, fmax+fstep, fstep)
+taran = np.arange(tamin, tamax+tastep, tastep)*10**(-3)
 
 #DEFINING AMPLITUDES OF MODES
 ph1 = np.pi/3.3
@@ -81,7 +82,7 @@ while i<numsig:
 
 data = np.array([signal, t])
 
-# ARRAY OF OUTPUTS - TO BE EDITED
+# ARRAY OF OUTPUTS
 
 #Rows are each repeat
 
@@ -182,7 +183,7 @@ while j<len(dsnrran):
         i=i+1
     j=j+1
 
-#%% PUT IN CSV FILE
+# PUT IN CSV FILE
 
 header = 'Calc_SNR, Qmax, f1(Hz), ta1(ms), f2(Hz), ta2(ms), A1est1, A1est2, A2est1, A2est2'
 np.savetxt(f'ftOutput_{sigmode[0]}{sigmode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
