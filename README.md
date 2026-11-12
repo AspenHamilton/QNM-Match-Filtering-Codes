@@ -2,7 +2,8 @@
 The python codes used to validate the Kerr and agnostic method of using the Q-statistic
 
 ### Modules
-omega.py - A module that calculates the components of a ringdown signal and a range of frequencies and damping times depending on the modes and a range of remnant black holes parameters. \\
+omega.py - A module that calculates the components of a ringdown signal and a range of frequencies and damping times depending on the modes and a range of remnant black holes parameters. 
+
 MN.py - A module that calculates the Q statistic for up to 3 modes across a range of masses and spins. It also calculates the Q statistic for only the fundamental mode with a given mass and spin. Finally, it calculates the matricies N and M for a given mass and spin.
 QftNewTest.py - A module to calculate the Q statistic using the agnostic method across a range of frequencies and damping times when assuming 1-3 modes to be present. Also calculates matricies N and M for given frequencies and damping times.
 Fisher.py - A module that calculates the SNR of a signal and the standard deviations of the estimators for both the Kerr and agnostic method, using the Fisher matrix
