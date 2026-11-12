@@ -1,5 +1,5 @@
 # QNM-Match-Filtering-Codes
-The python codes used to validate the Kerr and agnostic method of using the Q-statistic
+The python codes used to validate the Kerr and agnostic method of using the Q- and D-statistic
 
 ### Modules
 omega.py - A module that calculates the components of a ringdown signal and a range of frequencies and damping times depending on the modes and a range of remnant black holes parameters. 
