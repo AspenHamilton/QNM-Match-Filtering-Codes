@@ -13,13 +13,13 @@ Fisher.py - A module that calculates the SNR of a signal and the standard deviat
 Amp_Spec.py - A modules to calculate the amplitude spectrum of data and give the peaks of the spectrum.
 
 ### Simulation codes
-Kerr Method:
+#### Kerr Method:
 
 Simulation.py - A code to simulate a signal with gaussian noise and analyse it using the Q and D statistics with the Kerr method over a range of SNRs.
 
 NoiseSimulation.py - A code to analyse Gaussian noise with the Q and D statistic using the Kerr method.
 
-Agnostic Method:
+#### Agnostic Method:
 
 ftSimulation.py - A code to simulate a signal with gaussian noise and analyse it using the Q statistic with the agnostic method over a range of SNRs.
 
@@ -28,7 +28,7 @@ ftNoise.py - A code to analyse gaussian noise with the Q statistic using the agn
 ftDQTesting.py - A code to simulate a signal in gaussian noise and analyse it using the D statistic at a range of SNRs
 
 ### Plotting codes
-Kerr Method:
+#### Kerr Method:
 
 MeanSigmaPlotting.py - A code to plot the mean and standard deviation of parameter estimates from simulations using the Kerr method over different SNRs. Mass, spin, amplitudes, and Q values are plot.
 
@@ -40,7 +40,7 @@ ROCcombine.py - A code to plot the reciever operating characteristic of the Q st
 
 DQFAPROCplotting.py - A code to plot the false alarm probability and reciever operating characteristic of the D statistic using the Kerr method. This code plots only one mode case at a time.
 
-Agnostic Method:
+#### Agnostic Method:
 
 ftMeanSigmaPlotting.py - A code to plot the mean and standard deviation of parameter estimates from simulations using the agnostic method over different SNRs. Frequencies, damping times, amplitudes, and Q values are plot.
 
@@ -51,6 +51,6 @@ ftDQplotting.py - A code to plot the false alarm probability and reciever operat
 ### Modes to be chosen from:
 [2 2 0], [2 2 1], [2 1 0], [2 0 0], [3 3 0], [3 2 0], [4 4 0]
 
-Corresponds to modecases of (0,1,2,3,4,5,6)
+Corresponds to modecases of (0, 1, 2, 3, 4, 5, 6)
 
 
