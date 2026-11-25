@@ -47,7 +47,7 @@ if numsig==2:
     sigmode = np.array([ [2,2,0], modes[modecasesig] ])
 if numsig==3:
     sigmode = np.array([ [2,2,0], modes[4], modes[6] ])
-mult = sys.argv[5]  #AMPLITUDE CASE FOR 2 MODE SIGNAL
+mult = float(sys.argv[5])  #AMPLITUDE CASE FOR 2 MODE SIGNAL
 
 dsnrran = np.arange(5,55,5) #range of SNRs to trial
 noi = 1 #0=clean, 1=noisy
