@@ -283,37 +283,37 @@ while j<len(dsnrran):
 
 if num==1:
     header = 'Calc_SNR, EstMass, EstSpin, Qmax, Q1max, DQmax, A1est, A2est'
-    np.savetxt(f'Output_FilSig{mode[0]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')    
+    np.savetxt(f'Output{mult}_FilSig{mode[0]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')    
     headerin = 'Desired_SNR, SigM, Siga, A1new, A2new, SigA1, SigA2'
-    np.savetxt(f'Input_FilSig{mode[0]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+    np.savetxt(f'Input{mult}_FilSig{mode[0]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
 if num==2:
     header = 'Calc_SNR, EstMass, EstSpin, Qmax, Q1max, DQmax, A1est1, A1est2, A2est1, A2est2'
     if numsig==1:
-        np.savetxt(f'Output_Filter{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
+        np.savetxt(f'Output{mult}_Filter{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, SigA11, SigA12'
-        np.savetxt(f'Input_Filter{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_Filter{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
     if numsig==2:
-        np.savetxt(f'Output_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
+        np.savetxt(f'Output{mult}_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, A2new1, A2new2, SigA11, SigA12, SigA21, SigA22'
-        np.savetxt(f'Input_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
     if numsig==3:
-        np.savetxt(f'Output_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
+        np.savetxt(f'Output{mult}_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, A1new3, A2new1, A2new2, A2new3, SigA11, SigA12, SigA13, SigA21, SigA22, SigA23'
-        np.savetxt(f'Input_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_FilSig{mode[0]}{mode[1]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
 if num==3:
     header = 'Calc_SNR, EstMass, EstSpin, Qmax, Q1max, DQmax, A1est1, A1est2, A1est3, A2est1, A2est2, A2est3'
     if numsig==3:
-        np.savetxt(f'Output_FilSig{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
+        np.savetxt(f'Output{mult}_FilSig{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, A1new3, A2new1, A2new2, A2new3, SigA11, SigA12, SigA13, SigA21, SigA22, SigA23'
-        np.savetxt(f'Input_FilSig{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_FilSig{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
     else:
-        np.savetxt(f'Output_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
+        np.savetxt(f'Output{mult}_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opout, delimiter=',', header=header, comments='')
     if numsig==2:
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, A2new1, A2new2, SigA11, SigA12, SigA21, SigA22'
-        np.savetxt(f'Input_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
     if numsig==1:
         headerin = 'Desired_SNR, SigM, Siga, A1new1, A1new2, SigA11, SigA12'
-        np.savetxt(f'Input_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
+        np.savetxt(f'Input{mult}_Filter{mode[0]}{mode[1]}{mode[2]}_{np.min(dsnrran)}-{np.max(dsnrran)}_{loop}_{Mo}_{aBH}.csv', opin, delimiter=',', header=headerin, comments='')
 
 # PLOTTING FOR SINGLE OUTCOME
 
