@@ -53,7 +53,7 @@ while k<len(snrran):
     res = stat.cumfreq(FDQ.iloc[int(k*loop):int((k+1)*loop),5], numbins=100) #CUMULATIVE HISTOGRAM DATA
     Q = res.lowerlimit + np.linspace(0, res.binsize*res.cumcount.size,res.cumcount.size + 1) #QVALUES TO PLOT
     
-    ax.semilogy(Q[:-1]/2, 
+    ax.semilogy(Q[:-1], 
                 1-(res.cumcount/loop),
                 label=f'SNR={snr}')
     k=k+1
